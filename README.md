@@ -16,67 +16,58 @@ A projekt futtatásához az alábbi szoftverek és csomagok szükségesek:
 
 
 ##  Telepítés
-   ```
-    cd ~/ros2_ws/src
-    git clone https://github.com/T0MA0/tom_yg3_nagyFeleves
-    ```
+```r
+cd ~/ros2_ws/src
+git clone https://github.com/T0MA0/tom_yg3_nagyFeleves
+```
 ##  ROS2 függőségek telepítése
-    cd ~/ros2_ws
-    rosdep install --from-paths src --ignore-src -r -y
-    
+```r
+cd ~/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y
+```
 ##  Csomag felépítés
-    colcon build --packages-select nagy
-    source install/setup.zsh
-
+```r
+colcon build --packages-select nagy
+source install/setup.zsh
+```
 ##  Használat
-    **Csak szimuláció:**
-    ```
-    export TURTLEBOT3_MODEL=waffle
-    ros2 launch nagy start.launch.py verzio:=0
-    ```
-    **Explorer_2 vezérlés**
-    ```
-    export TURTLEBOT3_MODEL=waffle
-    ros2 launch nagy start.launch.py verzio:=2
-    ```
-    **Explorer_3 vezérlés**
-    ```
-    export TURTLEBOT3_MODEL=waffle
-    ros2 launch nagy start.launch.py verzio:=3
-    ```
+**Csak szimuláció:**
+```r
+export TURTLEBOT3_MODEL=waffle
+ros2 launch nagy start.launch.py verzio:=0
+```
+**Explorer_2 vezérlés**
+```r
+export TURTLEBOT3_MODEL=waffle
+ros2 launch nagy start.launch.py verzio:=2
+```
+**Explorer_3 vezérlés**
+```r
+export TURTLEBOT3_MODEL=waffle
+ ros2 launch nagy start.launch.py verzio:=3
+```
     
     
 ```mermaid
-graph TD
-    %% Stílusok definiálása
-    classDef user fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef sim fill:#e1f5fe,stroke:#0277bd,stroke-width:2px;
-    classDef ros fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-    classDef script fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+graph LR
+    %% Node-ok definiálása
+    Explorer([Explorer Script])
+    Nav2[Navigation2 Stack]
+    SLAM[SLAM Toolbox]
+    Gazebo[Gazebo Szimuláció]
 
-    User((Felhasználó)):::user -->|ros2 launch| Launch[start_mission.launch.py]
-
-    subgraph "ROS 2 Rendszer"
-        direction TB
-        Launch --> Gazebo[Gazebo Szimuláció]:::sim
-        Launch --> SLAM[SLAM Toolbox]:::ros
-        Launch --> Nav2[Navigation2 Stack]:::ros
-        Launch --> Rviz[Rviz2 Vizualizáció]:::ros
-        Launch --> Explorer[Explorer Script (Python)]:::script
-    end
-
-    %% Adatfolyamok
-    Gazebo -->|/scan (Lidar)| SLAM
-    Gazebo -->|/scan, /odom| Nav2
-    SLAM -->|/map (Térkép)| Nav2
-    SLAM -->|/map| Rviz
+    %% Kapcsolatok (Topicok)
+    Gazebo -- /scan --> SLAM
+    Gazebo -- /scan --> Nav2
+    Gazebo -- /odom --> Nav2
     
-    Nav2 -->|/cmd_vel (Mozgás)| Gazebo
-    Explorer -->|Goal Pose / Action| Nav2
+    SLAM -- /map --> Nav2
     
-    %% Vizualizáció
-    Nav2 -.->|Path & Costmap| Rviz
-    Gazebo -.->|Robot Model| Rviz
+    Explorer -- /navigate_to_pose --> Nav2
+    
+    Nav2 -- /cmd_vel --> Gazebo
+
+
 
 
 
