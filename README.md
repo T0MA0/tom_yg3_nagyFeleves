@@ -41,13 +41,24 @@ ros2 launch nagy start.launch.py verzio:=0
 export TURTLEBOT3_MODEL=waffle
 ros2 launch nagy start.launch.py verzio:=2
 ```
+![Második környezet szkennelés](images/terkepezes.png)
 **Explorer_3 vezérlés**
 ```r
 export TURTLEBOT3_MODEL=waffle
  ros2 launch nagy start.launch.py verzio:=3
 ```
-    
-    
+![Második környezet maximális szkennelés](images/explorer_3.png)
+
+##  Első környezet
+![Elsö környezet](images/elsokörnyezet.png)
+
+##  Második környezet
+![Második környezet](images/masodikkornyezet.png)
+
+
+
+## Diagram
+
 ```mermaid
 graph LR
     %% Node-ok definiálása
@@ -66,8 +77,7 @@ graph LR
     Explorer -- /navigate_to_pose --> Nav2
     
     Nav2 -- /cmd_vel --> Gazebo
-
-
+```
 
 
 
